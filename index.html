@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nafay Collection</title>
+    <!-- Premium FontAwesome Icons Integration -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --success-color: #2ecc71;
+            --bg-light: #f8f9fa;
+            --text-dark: #333;
+            --border-glow: #3498db;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); overflow-x: hidden; }
+        
+        /* Continuous Top Announcement Strip Panel */
+        .top-marquee {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 12px 0;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+        .marquee-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee-scroll-engine 25s linear infinite;
+        }
+        @keyframes marquee-scroll-engine {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+        /* Luxury Header Platform */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            padding: 15px 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-size: 24px; font-weight: bold; color: var(--primary-color); letter-spacing: 1px; }
+        .basket-icon-container { position: relative; cursor: pointer; font-size: 24px; color: var(--primary-color); transition: 0.3s; }
+        .basket-icon-container:hover { color: var(--accent-color); }
+        .basket-badge {
+            position: absolute; top: -8px; right: -12px;
+            background: var(--accent-color); color: white;
+            font-size: 12px; padding: 2px 6px; border-radius: 50%;
+            font-weight: bold;
+        }
+
+        /* Fully Centered Modals Overlays */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.75); display: flex; justify-content: center;
+            align-items: center; z-index: 1000; padding: 20px;
+        }
+        .modal-box {
+            background: #fff; padding: 35px 30px; border-radius: 16px;
+            max-width: 480px; width: 100%; text-align: center;
+            position: relative; box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+        .close-modal {
+            position: absolute; top: 15px; right: 15px;
+            font-size: 24px; cursor: pointer; color: #aaa; transition: 0.3s;
+        }
+        .close-modal:hover { color: var(--accent-color); }
+        /* High Precision Vector Spin Wheel Component CSS */
+        .wheel-wrapper { position: relative; margin: 25px auto; width: 280px; height: 280px; }
+        .wheel-canvas {
+            width: 100%; height: 100%; border-radius: 50%;
+            border: 6px solid var(--primary-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: transform 4.5s cubic-bezier(0.1, 0.8, 0.25, 1);
+        }
+        .wheel-pointer {
+            position: absolute; top: -12px; left: 50%;
+            transform: translateX(-50%); width: 0; height: 0;
+            border-left: 14px solid transparent; border-right: 14px solid transparent;
+            border-top: 24px solid var(--accent-color); z-index: 10;
+        }
+        .btn-premium {
+            background: var(--primary-color); color: #fff; border: none;
+            padding: 14px 30px; font-size: 16px; font-weight: 600;
+            border-radius: 30px; cursor: pointer; width: 100%; margin-top: 15px;
+            transition: 0.3s ease; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .btn-premium:hover { background: #1a252f; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        /* Perfect Center-Aligned Form Block Structure */
+        .registration-container {
+            max-width: 580px; 
+            margin: 50px auto; 
+            background: #fff;
+            padding: 40px; 
+            border-radius: 14px; 
+            box-shadow: 0 5px 30px rgba(0,0,0,0.04);
+            position: relative;
+            left: 0; right: 0; 
+        }
+        .registration-container h2 { text-align: center; margin-bottom: 8px; color: var(--primary-color); font-size: 26px; }
+        .form-group { margin-bottom: 22px; position: relative; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; color: #444; }
+        .form-control {
+            width: 100%; padding: 12px 16px; border: 1px solid #ccc;
+            border-radius: 8px; font-size: 16px; outline: none; transition: 0.3s;
+        }
+        .form-control:focus { border-color: var(--border-glow); box-shadow: 0 0 6px rgba(52,152,219,0.25); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media(max-width: 500px) { .form-row { grid-template-columns: 1fr; gap: 0; } }
+        /* High-Visibility Vertical Captcha Frame (Prevents Mobile Keyboard Overlaps) */
+        .captcha-container-block {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            background: #fdfefe;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px dashed #cbd5e1;
+            align-items: center;
+            margin-top: 5px;
+            width: 100%;
+        }
+        .captcha-box {
+            font-size: 30px; font-weight: bold; font-style: italic; letter-spacing: 8px;
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1); color: #1e293b;
+            padding: 15px 50px; border-radius: 6px; user-select: none;
+            text-shadow: 3px 3px 0px rgba(255,255,255,0.65); width: 100%; max-width: 260px; 
+            text-align: center; border: 1px solid #94a3b8; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .captcha-input-field {
+            width: 100%; max-width: 260px; text-align: center;
+            font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+        }
+        .helpline-note { font-size: 13px; color: #64748b; margin-top: 8px; font-weight: 500; text-align: center; }
+        .helpline-note a { color: #25d366; font-weight: 700; text-decoration: none; }
+        .helpline-note a:hover { text-decoration: underline; }
+        /* Dynamic Catalog System Grid Display Layout CSS */
+        .main-storefront { padding: 50px 5%; display: none; }
+        .section-title { text-align: center; font-size: 30px; margin-bottom: 40px; color: var(--primary-color); font-weight: 700; }
+        .products-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px; margin-bottom: 50px;
+        }
+        .product-card {
+            background: #fff; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.04); transition: 0.3s ease;
+            position: relative; display: flex; flex-direction: column; border: 1px solid #edf2f7;
+        }
+        .product-card:hover { transform: translateY(-6px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+        .product-img { width: 100%; height: 280px; object-fit: cover; }
+        .product-details { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .prod-title { font-size: 16px; font-weight: 600; margin-bottom: 10px; color: #2d3748; }
+        .prod-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .prod-price { font-size: 19px; font-weight: 700; color: var(--accent-color); }
+        .prod-avail { font-size: 12px; padding: 3px 8px; border-radius: 4px; font-weight: 600; }
+        /* Premium Sliding Mini-Basket Drawer CSS Setup */
+        .cart-sidebar {
+            position: fixed; top: 0; right: -420px; width: 420px; height: 100vh;
+            background: #fff; box-shadow: -5px 0 30px rgba(0,0,0,0.15);
+            z-index: 500; transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex; flex-direction: column; 
+        }
+        @media(max-width: 450px) { .cart-sidebar { width: 100%; right: -100%; } }
+        .cart-sidebar.active { right: 0; }
+        
+        .cart-header {
+            display: flex; justify-content: space-between; align-items: center; 
+            border-bottom: 1px solid #edf2f7; padding: 25px 30px;
+        }
+        
+        /* Smooth Mobile Scrolling Fix (Prevents Obstructing Checkout Elements) */
+        .cart-scroll-wrapper {
+            flex-grow: 1; 
+            overflow-y: auto; 
+            padding: 20px 30px;
+            padding-bottom: 140px; 
+            -webkit-overflow-scrolling: touch;
+        }
+        .cart-item {
+            display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; 
+            border-bottom: 1px solid #edf2f7; padding-bottom: 18px;
+        }
+        /* Luxury Plus-Minus Basket Qty Component CSS */
+        .qty-stepper-container {
+            display: flex; align-items: center; border: 1px solid #cbd5e1;
+            border-radius: 6px; overflow: hidden; background: #fff; max-width: 110px;
+        }
+        .qty-stepper-btn {
+            background: #f1f5f9; border: none; padding: 6px 14px;
+            font-weight: bold; cursor: pointer; font-size: 16px; transition: 0.2s;
+            user-select: none;
+        }
+        .qty-stepper-btn:hover { background: #cbd5e1; }
+        .qty-stepper-value { min-width: 40px; text-align: center; font-weight: 700; font-size: 15px; color: #1e293b; }
+
+        /* Review Widgets & Social Feedback Layouts CSS */
+        .reviews-section { background: #fff; padding: 45px 5%; margin-top: 50px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+        .review-card { padding: 20px; border-left: 4px solid var(--primary-color); background: #f8fafc; margin-bottom: 20px; border-radius: 0 8px 8px 0; }
+        .review-stars { color: #f59e0b; margin-bottom: 6px; font-size: 14px; }
+        
+        /* Floating Fixed Round Assistance Hub CSS */
+        .whatsapp-float {
+            position: fixed; bottom: 35px; left: 35px; background-color: #25d366;
+            color: #fff; border-radius: 50px; padding: 14px 24px; font-weight: bold;
+            box-shadow: 0 4px 15px rgba(37,211,102,0.3); z-index: 1000;
+            text-decoration: none; display: flex; align-items: center; gap: 10px; font-size: 15px;
+            transition: 0.3s;
+        }
+        .whatsapp-float:hover { transform: scale(1.05); background-color: #20ba5a; }
+        .pagination { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 40px; }
+        .page-btn {
+            padding: 10px 18px; border: 1px solid var(--primary-color);
+            background: #fff; cursor: pointer; border-radius: 6px; font-weight: 600; transition: 0.2s;
+        }
+        .page-btn.active { background: var(--primary-color); color: #fff; }
+        .page-btn:hover:not(.active) { background: #edf2f7; }
+        
+        footer { background: var(--primary-color); color: #fff; padding: 35px 5%; text-align: center; margin-top: 60px; font-size: 14px; }
+        footer a { color: #25d366; text-decoration: none; font-weight: bold; }
+        footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <!-- Global Announcement Banner Strip -->
+    <div class="top-marquee">
+        <div class="marquee-content">Free Delivery on All Orders Above Rs. 5000+ Across Pakistan! &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Free Delivery on All Orders Above Rs. 5000+ Across Pakistan!</div>
+    </div>
+
+    <!-- Navigation Header Panel -->
+    <div class="navbar">
+        <div class="logo">Nafay Collection</div>
+        <div class="basket-icon-container" onclick="toggleCart(true)">
+            <i class="fa-solid fa-basket-shopping"></i>
+            <span class="basket-badge" id="cart-badge-count">0</span>
+        </div>
+    </div>
+
+    <!-- Spin Wheel Modal Container Frame -->
+    <div class="modal-overlay" id="wheel-overlay">
+        <div class="modal-box">
+            <span class="close-modal" onclick="skipWheel()">&times;</span>
+            <h2 style="font-size: 24px; font-weight: 700; color: #1e293b;">Get Up To 70% Discount</h2>
+            <p style="font-size: 13px; color: #64748b; margin-top: 4px;">Spin the wheel to unlock your premium brand coupon code</p>
+            <div class="wheel-wrapper">
+                <div class="wheel-pointer"></div>
+                <canvas class="wheel-canvas" id="wheel-canvas-render" width="300" height="300"></canvas>
+            </div>
+            <button class="btn-premium" id="spin-trigger-btn" onclick="executePrecisionSpin()">Spin Now</button>
+        </div>
+    </div>
+    <!-- Pure English Verified Message Display Modal Engine -->
+    <div class="modal-overlay" id="alert-overlay" style="display:none;">
+        <div class="modal-box">
+            <h2 id="alert-title-text" style="color: var(--primary-color);">Congratulations!</h2>
+            <p id="alert-body-text" style="margin: 20px 0; font-size: 16px; color: #475569; line-height: 1.5;"></p>
+            <button class="btn-premium" onclick="dismissAlertModal()">OK</button>
+        </div>
+    </div>
+    <!-- Onboarding Registration Form Framework Frame -->
+    <div class="registration-container" id="registration-block" style="display:none;">
+        <h2>Create Your Account</h2>
+        <p style="text-align:center; color:var(--accent-color); font-weight:600; margin-bottom:25px; font-size: 14px;">Please register your account to claim your discount.</p>
+        
+        <form id="account-creation-form" onsubmit="validateAccountForm(event)">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" class="form-control" placeholder="e.g. Muhammad" required>
+                </div>
+                <div class="form-group">
+                    <label>Middle Name</label>
+                    <input type="text" class="form-control" placeholder="Optional">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" class="form-control" placeholder="e.g. Ali" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="reg-email" class="form-control" placeholder="Enter email address" required>
+                </div>
+                <div class="form-group">
+                    <label>Re-enter Email</label>
+                    <input type="email" id="reg-email-confirm" class="form-control" placeholder="Re-enter email address" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-pass" class="form-control" placeholder="Create strong password" required>
+                </div>
+                <div class="form-group">
+                    <label>Re-enter Password</label>
+                    <input type="password" id="reg-pass-confirm" class="form-control" placeholder="Confirm strong password" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Country</label>
+                    <select class="form-control" required>
+                        <option value="Pakistan">Pakistan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Province</label>
+                    <select id="region-province-select" class="form-control" onchange="populateCitiesDropdown()" required>
+                        <option value="">Select Province</option>
+                        <option value="Punjab">Punjab</option>
+                        <option value="Sindh">Sindh</option>
+                        <option value="KPK">Khayber Pakhtunkhwa</option>
+                        <option value="Balochistan">Balochistan</option>
+                        <option value="Gilgit">Gilgit Baltistan</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>City</label>
+                <select id="region-city-select" class="form-control" required>
+                    <option value="">Select City</option>
+                </select>
+                <div class="helpline-note">If you cannot find your city name, please contact support via WhatsApp: <a href="https://wa.me/923216331573" target="_blank">03216331573</a></div>
+            </div>
+            <div class="form-group">
+                <label>Gender</label>
+                <select class="form-control" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+            <div class="form-group" style="display:flex; align-items:center; gap:10px; margin-top: 5px;">
+                <input type="checkbox" id="terms-checkbox" required>
+                <label style="margin-bottom:0; cursor:pointer; font-size:14px;" for="terms-checkbox">I agree to accept the Terms of Service.</label>
+            </div>
+            
+            <!-- Large Frame Safe Registration Captcha Section -->
+            <div class="form-group">
+                <label>Security Verification Code</label>
+                <div class="captcha-container-block">
+                    <div class="captcha-box" id="registration-captcha-display">------</div>
+                    <input type="text" id="registration-captcha-input" class="form-control captcha-input-field" placeholder="ENTER 6 DIGIT CAPTCHA" autocomplete="off" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-premium" style="width:100%; border-radius:8px;">Register Account</button>
+        </form>
+    </div>
+    <!-- E-commerce Live Grid Catalog Container -->
+    <div class="main-storefront" id="storefront-block">
+        <h2 class="section-title">Our Premium Collection</h2>
+        <div class="products-grid" id="catalog-products-container"></div>
+        <div class="pagination" id="catalog-pagination-nav"></div>
+
+        <!-- Social Proof Verified System Module -->
+        <div class="reviews-section">
+            <h3 style="margin-bottom: 25px; font-size: 22px; color: var(--primary-color);">Customer Reviews</h3>
+            <div id="reviews-output-container"></div>
+            
+            <div style="margin-top: 35px; border-top: 1px solid #edf2f7; padding-top: 30px;">
+                <h4 style="margin-bottom:5px;">Write a Product Review</h4>
+                <p style="font-size:12px; color:#64748b; margin-bottom:15px;">*Only verified customers who have successfully placed an order can submit store reviews.</p>
+                <div class="form-group">
+                    <textarea class="form-control" id="new-review-text" rows="3" placeholder="Share your experience with our premium products..."></textarea>
+                </div>
+                <button class="btn-premium" style="width:auto; padding:12px 35px;" onclick="submitUserReview()">Submit Review</button>
+            </div>
+        </div>
+    </div>
+    <!-- Sliding Basket Sidebar Drawer Panel -->
+    <div class="cart-sidebar" id="cart-sidebar-panel">
+        <div class="cart-header">
+            <h3 style="font-size: 18px; color: var(--primary-color);">Your Shopping Basket</h3>
+            <span style="font-size:28px; cursor:pointer; color:#aaa;" onclick="toggleCart(false)">&times;</span>
+        </div>
+        
+        <!-- Mobile Keyboard Friendly Scroll Body -->
+        <div class="cart-scroll-wrapper">
+            <div id="cart-items-wrapper"></div>
+            
+            <!-- Web3Forms Order Dispatch Gateway Platform -->
+            <form action="https://api.web3forms.com/submit" method="POST" id="checkout-gateway-form" onsubmit="processOrderDispatch(event)">
+                <!-- Strict Target Keys Routing Settings -->
+                <input type="hidden" name="access_key" value="5e7f40af-37d4-4f98-9d7f-5e5a83278a41">
+                <input type="hidden" name="subject" value="New Premium Order Received - Nafay Collection">
+                
+                <!-- Automated Core String Payloads Collection Data Formats -->
+                <input type="hidden" name="User Name" id="mail-user-name">
+                <input type="hidden" name="Product Code" id="mail-prod-code">
+                <input type="hidden" name="Product Size" id="mail-prod-size">
+                <input type="hidden" name="Product Quantity" id="mail-prod-qty">
+                <input type="hidden" name="Total Bill" id="mail-total-bill">
+                <!-- Live Automatic Calculation Billing Invoice Summary Box -->
+                <div style="background:#f8fafc; padding:18px; border-radius:10px; margin-bottom:20px; font-size:14px; border: 1px solid #e2e8f0;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:6px; color:#475569;"><span>Subtotal:</span><span id="invoice-subtotal">Rs. 0</span></div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:6px; color:#475569;"><span>Discount Applied:</span><span id="invoice-discount">Rs. 0</span></div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:6px; color:#475569;"><span>Delivery Fee:</span><span id="invoice-shipping">Rs. 0</span></div>
+                    <hr style="margin:12px 0; border:0; border-top:1px solid #e2e8f0;">
+                    <div style="display:flex; justify-content:space-between; font-weight:700; font-size:16px; color:var(--accent-color);"><span>Total Invoice Bill:</span><span id="invoice-grand-total">Rs. 0</span></div>
+                </div>
+
+                <!-- Verified Order Shipping Fields Inputs Registry -->
+                <div class="form-group"><input type="text" name="Receiver Name" class="form-control" placeholder="Receiver Name" required></div>
+                <div class="form-group"><input type="tel" name="Phone Number" class="form-control" placeholder="Valid Phone Number" required></div>
+                <div class="form-group"><input type="text" name="Full Address" class="form-control" placeholder="Full Delivery Address" required></div>
+                <div class="form-group"><input type="text" name="Famous Landmark" class="form-control" placeholder="Famous Place / Landmark" required></div>
+                <!-- Large Resized Checkout Verification Security Block Section -->
+                <div class="form-group">
+                    <label style="font-size: 13px; font-weight:600;">Checkout Security Verification</label>
+                    <div class="captcha-container-block">
+                        <div class="captcha-box" id="checkout-captcha-display">------</div>
+                        <input type="text" id="checkout-captcha-input" class="form-control captcha-input-field" placeholder="VERIFY CAPTCHA" autocomplete="off" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-premium" style="background:var(--success-color); width:100%; border-radius:8px; margin-bottom:15px;">Confirm Order</button>
+            </form>
+            <!-- Secondary Direct WhatsApp Instant Communication Hub -->
+            <div style="text-align:center; margin-top:10px; border-top: 1px solid #edf2f7; padding-top: 15px;">
+                <p style="font-weight:700; font-size:13px; color:#64748b; margin-bottom:10px; text-transform:uppercase; letter-spacing:1px;">OR</p>
+                <button class="btn-premium" style="background:#25d366; margin-top:0; width:100%; border-radius:8px;" onclick="redirectOrderToWhatsApp()">
+                    <i class="fa-brands fa-whatsapp"></i> Order Directly via WhatsApp
+                </button>
+                <p style="font-size:12px; color:#64748b; margin-top:8px; line-height:1.4;">You can directly send your name, number, address, and product code straight to our WhatsApp to instantly complete your order placement.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Circular Help Point Point Module -->
+    <a href="https://wa.me/923216331573" class="whatsapp-float">
+        <i class="fa-brands fa-whatsapp"></i> Having Trouble?
+    </a>
+
+    <!-- Footer Copyright Framework Systems -->
+    <footer>
+        <p style="margin-bottom:12px; font-weight: 500;">Official Support via WhatsApp: <a href="https://wa.me/923216331573">03216331573</a></p>
+        <p>&copy; 2026 Nafay Collection. All Rights Reserved. Fully Certified Luxury Catalog Platform.</p>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // DYNAMIC INFINITY RAW STOCK INVENTORY TRACKING ARR-OBJECT PLATFORM ENGINE
+        // =========================================================================
+        const rawProductsDataset = [
+            { title: "Premium Cotton Kids Kurta Suit", price: 2200, img: "https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=400", inStock: true, sizes: ["Small (1-3Y)", "Medium (4-6Y)", "Large (7-10Y)"] },
+            { title: "Luxury Silk Party Wear Frock", price: 4500, img: "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=400", inStock: true, sizes: ["Medium (4-6Y)", "Large (7-10Y)"] },
+            { title: "Soft Denim Toddler Fashion Jacket", price: 2800, img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400", inStock: true, sizes: ["Newborn", "Small (1-3Y)", "Medium (4-6Y)"] },
+            { title: "Infant Cozy Sleep Suit Luxury Pack", price: 1800, img: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=400", inStock: false, sizes: ["Newborn", "Small (1-3Y)"] }, // Out of Stock Test Item
+            { title: "Designer Boys Casual Event Blazer", price: 5500, img: "https://images.unsplash.com/photo-1604671801908-6f0c6a092c05?w=400", inStock: true, sizes: ["Medium (4-6Y)", "Large (7-10Y)"] },
+            { title: "Embroidered Festive Special Lehenga", price: 6800, img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400", inStock: true, sizes: ["Large (7-10Y)", "X-Large (11-14Y)"] },
+            { title: "Knitted Fine Cotton Baby Outerwear", price: 3200, img: "https://images.unsplash.com/photo-1515488042361-404e9250afef?w=400", inStock: true, sizes: ["Small (1-3Y)", "Medium (4-6Y)"] },
+            { title: "Summer Breathable Kids Playwear Set", price: 1950, img: "https://images.unsplash.com/photo-1471286174243-e7a4d9afb34a?w=400", inStock: true, sizes: ["Small (1-3Y)", "Medium (4-6Y)", "Large (7-10Y)"] },
+            { title: "Premium Velvet Winter Warm Romper", price: 2600, img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=400", inStock: true, sizes: ["Newborn", "Small (1-3Y)"] },
+            { title: "Floral Elegant Print Chiffon Kids Gown", price: 4100, img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=400", inStock: true, sizes: ["Medium (4-6Y)", "Large (7-10Y)"] }
+            // To add unlimited items simply append objects here! Codes scale sequentially without breaking structures.
+        ];
+
+        // Advanced Sequenced Coding Transform Matrix
+        const storeProducts = rawProductsDataset.map((item, index) => {
+            return {
+                code: `NC-${101 + index}`,
+                title: item.title,
+                price: item.price,
+                img: item.img,
+                inStock: item.inStock,
+                sizes: item.sizes || ["Standard"]
+            };
+        });
+        // Internal Runtime State Monitors Configuration
+        let activeDiscountPercentage = 0;
+        let generatedDiscountCoupon = "";
+        let globalSelectedProvince = "";
+        let itemsInActiveBasket = null; 
+        let hasUserCreatedAccount = false;
+        let hasUserCompletedCheckoutOrder = false;
+        
+        let catalogCurrentPage = 1;
+        const itemsDisplayedPerPage = 8; // Constrained load limit per window screen
+
+        // Geospatial Dropdowns Content Packages Mapping
+        const geoMatrixCities = {
+            "Punjab": ["Multan", "Lahore", "Faisalabad", "Rawalpindi", "Gujranwala", "Sargodha", "Sialkot"],
+            "Sindh": ["Karachi", "Hyderabad", "Sukkur", "Larkana", "Nawabshah", "Mirpur Khas"],
+            "KPK": ["Peshawar", "Mardan", "Mingora", "Abbottabad", "Kohat", "Dera Ismail Khan"],
+            "Balochistan": ["Quetta", "Turbat", "Khuzdar", "Hub", "Chaman", "Gwadar"],
+            "Gilgit": ["Gilgit", "Skardu", "Hunza", "Diamer", "Gizer"]
+        };
+
+        // Static Client Testimonials Logs
+        let clientReviewsMasterList = [
+            { text: "The fabric quality is exceptionally premium! Fine detailing and luxury stitching.", stars: 5 },
+            { text: "Extremely beautiful outfit designs. Package arrived on time. Highly recommended store!", stars: 5 },
+            { text: "Perfect size matching guides. Fits my son flawlessly. Thank you Nafay Collection!", stars: 5 }
+        ];
+        // Precision Segment Canvas Alignment Math Configuration Mapping
+        const spinSegmentsArray = ["1%", "3%", "5%", "7%", "9%", "10%", "30%", "50%", "60%", "70%"];
+        const segmentColorsList = ["#1abc9c","#2ecc71","#3498db","#9b59b6","#34495e","#f1c40f","#e67e22","#e74c3c","#95a5a6","#d35400"];
+        
+        function drawSpinWheelUI() {
+            const canvas = document.getElementById("wheel-canvas-render");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            const radius = canvas.width / 2;
+            const anglePerSegment = (2 * Math.PI) / 10;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < 10; i++) {
+                ctx.beginPath();
+                ctx.fillStyle = segmentColorsList[i];
+                ctx.moveTo(radius, radius);
+                ctx.arc(radius, radius, radius - 10, i * anglePerSegment, (i + 1) * anglePerSegment);
+                ctx.lineTo(radius, radius);
+                ctx.fill();
+                
+                ctx.save();
+                ctx.translate(radius, radius);
+                ctx.rotate(i * anglePerSegment + anglePerSegment / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#fff";
+                ctx.font = "bold 14px sans-serif";
+                ctx.fillText(spinSegmentsArray[i], radius - 25, 5);
+                ctx.restore();
+            }
+        }
+        window.onload = function() { drawSpinWheelUI(); };
+        // Guaranteed Logic Constraints Vector Wheel Spin Execution Logic
+        function executePrecisionSpin() {
+            const triggerBtn = document.getElementById("spin-trigger-btn");
+            triggerBtn.disabled = true;
+            
+            // Strictly forces choices between indices 0 to 5 exclusively (Corresponds exactly to: 1%, 3%, 5%, 7%, 9%, 10%)
+            const safeCalculatedIndexes = [0, 1, 2, 3, 4, 5]; 
+            const chosenTargetIndex = safeCalculatedIndexes[Math.floor(Math.random() * safeCalculatedIndexes.length)];
+            const chosenSegmentString = spinSegmentsArray[chosenTargetIndex];
+            
+            activeDiscountPercentage = parseInt(chosenSegmentString);
+            generatedDiscountCoupon = `NAFAYCOLLECTION${activeDiscountPercentage}`;
+
+            const canvasElement = document.getElementById("wheel-canvas-render");
+            const degreesPerSegment = 360 / 10;
+            
+            // Hardlocked calculation mapping physical pointer angle directly onto target value slice center
+            const exactTargetCenterDegree = 360 - (chosenTargetIndex * degreesPerSegment + degreesPerSegment / 2);
+            const totalRotationalDegrees = 1440 + exactTargetCenterDegree - 90; // Balanced coordinate system offset
+            
+            canvasElement.style.transform = `rotate(${totalRotationalDegrees}deg)`;
+            
+            setTimeout(() => {
+                showAlertModal("Congratulations!", `You unlocked an exclusive ${chosenSegmentString} store discount! Your premium coupon code is: <strong>${generatedDiscountCoupon}</strong>`, () => {
+                    document.getElementById("wheel-overlay").style.display = "none";
+                    document.getElementById("registration-block").style.display = "block";
+                    renderSecureFormCaptcha("registration-captcha-display");
+                });
+            }, 4600);
+        }
+
+        function skipWheel() {
+            document.getElementById("wheel-overlay").style.display = "none";
+            document.getElementById("registration-block").style.display = "block";
+            renderSecureFormCaptcha("registration-captcha-display");
+        }
+        // Alphanumeric Anti-Bot Verification Strings Platform Engines
+        let generatedRegistrationCaptchaStr = "";
+        let generatedCheckoutCaptchaStr = "";
+
+        function renderSecureFormCaptcha(elementId) {
+            const complexAlphanumericPool = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+            let resultBuffer = "";
+            for (let i = 0; i < 6; i++) {
+                resultBuffer += complexAlphanumericPool.charAt(Math.floor(Math.random() * complexAlphanumericPool.length));
+            }
+            
+            document.getElementById(elementId).innerText = resultBuffer;
+            if (elementId === "registration-captcha-display") {
+                generatedRegistrationCaptchaStr = resultBuffer;
+            } else {
+                generatedCheckoutCaptchaStr = resultBuffer;
+            }
+        }
+
+        function populateCitiesDropdown() {
+            const selectedProvinceValue = document.getElementById("region-province-select").value;
+            const cityDropdownElement = document.getElementById("region-city-select");
+            cityDropdownElement.innerHTML = '<option value="">Select City</option>';
+            
+            if (selectedProvinceValue && geoMatrixCities[selectedProvinceValue]) {
+                geoMatrixCities[selectedProvinceValue].forEach(cityName => {
+                    const opt = document.createElement("option");
+                    opt.value = cityName;
+                    opt.innerText = cityName;
+                    cityDropdownElement.appendChild(opt);
+                });
+            }
+        }
+        function validateAccountForm(event) {
+            event.preventDefault();
+            const emailValue = document.getElementById("reg-email").value;
+            const confirmEmailValue = document.getElementById("reg-email-confirm").value;
+            const passwordValue = document.getElementById("reg-pass").value;
+            const confirmPasswordValue = document.getElementById("reg-pass-confirm").value;
+            const userInputCaptcha = document.getElementById("registration-captcha-input").value;
+
+            if (emailValue !== confirmEmailValue) { return alert("Security Check: Provided email addresses do not match!"); }
+            if (passwordValue !== confirmPasswordValue) { return alert("Security Check: Provided passwords do not match!"); }
+            
+            if (userInputCaptcha.toUpperCase() !== generatedRegistrationCaptchaStr.toUpperCase()) {
+                alert("Verification Failed: The registration security captcha code is incorrect! Please try again.");
+                renderSecureFormCaptcha("registration-captcha-display");
+                document.getElementById("registration-captcha-input").value = "";
+                return;
+            }
+
+            globalSelectedProvince = document.getElementById("region-province-select").value;
+            hasUserCreatedAccount = true;
+            
+            document.getElementById("registration-block").style.display = "none";
+            showAlertModal("Account Verified!", "Congratulations! Your account has been created successfully. Your premium store profile is now active.", () => {
+                document.getElementById("storefront-block").style.display = "block";
+                renderStoreCatalogGrid();
+                renderCustomerReviewsSection();
+            });
+        }
+        function renderStoreCatalogGrid() {
+            const listContainer = document.getElementById("catalog-products-container");
+            listContainer.innerHTML = "";
+            
+            const startIndex = (catalogCurrentPage - 1) * itemsDisplayedPerPage;
+            const endIndex = Math.min(startIndex + itemsDisplayedPerPage, storeProducts.length);
+            
+            for (let i = startIndex; i < endIndex; i++) {
+                const product = storeProducts[i];
+                
+                // Adaptive Inventory Configuration Logic Mappings
+                const stockText = product.inStock ? "In Stock" : "Out of Stock";
+                const stockBg = product.inStock ? "#e6fffa" : "#ffeeee";
+                const stockColor = product.inStock ? "#319795" : "#e53e3e";
+                const actionButtonState = product.inStock ? "" : "disabled style='background:#cbd5e1; cursor:not-allowed;'";
+                
+                // Custom Sizing Injector Matrix
+                let sizeOptionsHTML = "";
+                product.sizes.forEach(sz => {
+                    sizeOptionsHTML += `<option value="${sz}">${sz}</option>`;
+                });
+                
+                listContainer.innerHTML += `
+                    <div class="product-card">
+                        <img src="${product.img}" class="product-img" alt="Product Display Image">
+                        <div class="product-details">
+                            <div class="prod-title">${product.title} (Code: ${product.code})</div>
+                            <div class="prod-meta">
+                                <span class="prod-price">Rs. ${product.price}</span>
+                                <span class="prod-avail" style="background:${stockBg}; color:${stockColor};">${stockText}</span>
+                            </div>
+                            <div class="form-group" style="margin-bottom:12px;">
+                                <label style="font-size:12px; font-weight:700; color:#4a5568;">Select Size Metric:</label>
+                                <select class="form-control" id="size-pick-${product.code}" style="padding:6px; font-size:13px; border-radius:6px;" ${product.inStock ? "" : "disabled"}>
+                                    ${sizeOptionsHTML}
+                                </select>
+                            </div>
+                            <button class="btn-premium" style="padding:10px; font-size:13px; margin-top:5px; border-radius:6px;" onclick="addSingleItemToCheckoutBasket('${product.code}')" ${actionButtonState}>
+                                ${product.inStock ? "Buy Now / Add to Basket" : "Sold Out"}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+            renderCatalogNavigationControls();
+        }
+        function renderCatalogNavigationControls() {
+            const navWrapper = document.getElementById("catalog-pagination-nav");
+            navWrapper.innerHTML = "";
+            const totalPageCount = Math.ceil(storeProducts.length / itemsDisplayedPerPage);
+            
+            const prevBtn = document.createElement("button");
+            prevBtn.className = "page-btn";
+            prevBtn.innerHTML = '<i class="fa-solid fa-arrow-left"></i>';
+            prevBtn.onclick = () => { if (catalogCurrentPage > 1) { catalogCurrentPage--; renderStoreCatalogGrid(); } };
+            navWrapper.appendChild(prevBtn);
+
+            // Clean Render Loop Maps Current Page Boundaries Automatically
+            for (let i = 1; i <= totalPageCount; i++) {
+                if (i === 1 || i === totalPageCount || Math.abs(i - catalogCurrentPage) <= 1) {
+                    const pageBtn = document.createElement("button");
+                    pageBtn.className = `page-btn ${i === catalogCurrentPage ? 'active' : ''}`;
+                    pageBtn.innerText = i;
+                    pageBtn.onclick = () => { catalogCurrentPage = i; renderStoreCatalogGrid(); };
+                    navWrapper.appendChild(pageBtn);
+                } else if (i === 2 || i === totalPageCount - 1) {
+                    const dots = document.createElement("span");
+                    dots.innerText = "...";
+                    dots.style.padding = "0 5px";
+                    navWrapper.appendChild(dots);
+                }
+            }
+
+            const nextBtn = document.createElement("button");
+            nextBtn.className = "page-btn";
+            nextBtn.innerHTML = '<i class="fa-solid fa-arrow-right"></i>';
+            nextBtn.onclick = () => { if (catalogCurrentPage < totalPageCount) { catalogCurrentPage++; renderStoreCatalogGrid(); } };
+            navWrapper.appendChild(nextBtn);
+        }
+
+        function toggleCart(openState) {
+            const panel = document.getElementById("cart-sidebar-panel");
+            if (openState) { panel.classList.add("active"); } else { panel.classList.remove("active"); }
+        }
+        function addSingleItemToCheckoutBasket(productCode) {
+            const selectedItemObject = storeProducts.find(p => p.code === productCode);
+            const userSelectedSize = document.getElementById(`size-pick-${productCode}`).value;
+            
+            itemsInActiveBasket = {
+                code: selectedItemObject.code,
+                title: selectedItemObject.title,
+                price: selectedItemObject.price,
+                size: userSelectedSize,
+                quantity: 1 
+            };
+
+            document.getElementById("cart-badge-count").innerText = "1";
+            syncBasketInterfaceDetails();
+            toggleCart(true);
+        }
+        // Non-Obstructive Premium Numeric Steppers Controls Logic
+        function incrementBasketQty() {
+            if (!itemsInActiveBasket) return;
+            itemsInActiveBasket.quantity++;
+            syncBasketInterfaceDetails();
+        }
+
+        function decrementBasketQty() {
+            if (!itemsInActiveBasket) return;
+            if (itemsInActiveBasket.quantity > 1) {
+                itemsInActiveBasket.quantity--;
+                syncBasketInterfaceDetails();
+            }
+        }
+
+        function syncBasketInterfaceDetails() {
+            const displayWrapper = document.getElementById("cart-items-wrapper");
+            displayWrapper.innerHTML = "";
+
+            if (!itemsInActiveBasket) {
+                displayWrapper.innerHTML = '<p style="text-align:center; color:#94a3b8; margin-top:30px; font-weight:500;">Your active shopping basket is empty.</p>';
+                document.getElementById("invoice-subtotal").innerText = "Rs. 0";
+                document.getElementById("invoice-discount").innerText = "Rs. 0";
+                document.getElementById("invoice-shipping").innerText = "Rs. 0";
+                document.getElementById("invoice-grand-total").innerText = "Rs. 0";
+                return;
+            }
+
+            // Keyboardless Plus-Minus UI Injection Architecture
+            displayWrapper.innerHTML = `
+                <div class="cart-item">
+                    <div style="width:100%;">
+                        <div style="font-weight:600; font-size:14px; color:#1e293b;">${itemsInActiveBasket.title}</div>
+                        <div style="font-size:12px; color:#64748b; margin-top:2px;">Code: ${itemsInActiveBasket.code} | Size: ${itemsInActiveBasket.size}</div>
+                        <div style="font-weight:700; color:var(--accent-color); margin-top:4px;">Rs. ${itemsInActiveBasket.price}</div>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-top: 5px; background: #f8fafc; padding: 8px 12px; border-radius:8px;">
+                        <span style="font-size:13px; font-weight:600; color:#475569;">Order Quantity:</span>
+                        <div class="qty-stepper-container">
+                            <button type="button" class="qty-stepper-btn" onclick="decrementBasketQty()">&minus;</button>
+                            <span class="qty-stepper-value" id="basket-qty-display-num">${itemsInActiveBasket.quantity}</span>
+                            <button type="button" class="qty-stepper-btn" onclick="incrementBasketQty()">+</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const subtotalValue = itemsInActiveBasket.price * itemsInActiveBasket.quantity;
+            const discountDeductionValue = Math.round(subtotalValue * (activeDiscountPercentage / 100));
+            
+            // Dynamic Regional Shipping Matrix System
+            let computedShippingFee = 250;
+            if (globalSelectedProvince === "Punjab") { computedShippingFee = 200; }
+            
+            const totalInvoiceBillValue = (subtotalValue - discountDeductionValue) + computedShippingFee;
+
+            document.getElementById("invoice-subtotal").innerText = `Rs. ${subtotalValue}`;
+            document.getElementById("invoice-discount").innerText = `Rs. -${discountDeductionValue} (${activeDiscountPercentage}% off)`;
+            document.getElementById("invoice-shipping").innerText = `Rs. ${computedShippingFee}`;
+            document.getElementById("invoice-grand-total").innerText = `Rs. ${totalInvoiceBillValue}`;
+
+            // Automated String Value Form Registries Payload Mapping
+            document.getElementById("mail-prod-code").value = itemsInActiveBasket.code;
+            document.getElementById("mail-prod-size").value = itemsInActiveBasket.size;
+            document.getElementById("mail-prod-qty").value = itemsInActiveBasket.quantity;
+            document.getElementById("mail-total-bill").value = `Rs. ${totalInvoiceBillValue}`;
+            
+            renderSecureFormCaptcha("checkout-captcha-display");
+        }
+        function processOrderDispatch(event) {
+            const enteredCheckoutCaptcha = document.getElementById("checkout-captcha-input").value;
+            
+            if (enteredCheckoutCaptcha.toUpperCase() !== generatedCheckoutCaptchaStr.toUpperCase()) {
+                event.preventDefault();
+                alert("Verification Failed: The checkout security verification captcha code is incorrect! Please re-verify.");
+                renderSecureFormCaptcha("checkout-captcha-display");
+                document.getElementById("checkout-captcha-input").value = "";
+                return;
+            }
+
+            if (!itemsInActiveBasket) {
+                event.preventDefault();
+                alert("Operation Error: Your shopping basket dashboard registry is empty.");
+                return;
+            }
+
+            const userNameInput = document.querySelector('#checkout-gateway-form input[name="Receiver Name"]').value;
+            document.getElementById("mail-user-name").value = userNameInput;
+
+            hasUserCompletedCheckoutOrder = true;
+
+            setTimeout(() => {
+                toggleCart(false);
+                showAlertModal("Thank You For Your Purchase!", "Our support representative will contact you shortly via call to finalize your order confirmation.<br><br>Your package will be securely delivered within <strong>7 to 10 business days</strong>.");
+                itemsInActiveBasket = null;
+                document.getElementById("cart-badge-count").innerText = "0";
+                document.getElementById("checkout-gateway-form").reset();
+            }, 500);
+        }
+        // Automated Fallback Instant URL Payload Routing Engine Mapping
+        function redirectOrderToWhatsApp() {
+            if (!itemsInActiveBasket) { return alert("Operation Error: Cannot route dispatch because shopping basket data registry is empty."); }
+            
+            const receiverName = document.querySelector('#checkout-gateway-form input[name="Receiver Name"]').value || "Not Provided";
+            const phoneNumber = document.querySelector('#checkout-gateway-form input[name="Phone Number"]').value || "Not Provided";
+            const fullAddress = document.querySelector('#checkout-gateway-form input[name="Full Address"]').value || "Not Provided";
+            const landmark = document.querySelector('#checkout-gateway-form input[name="Famous Landmark"]').value || "Not Provided";
+            
+            const subtotalValue = itemsInActiveBasket.price * itemsInActiveBasket.quantity;
+            const discountDeductionValue = Math.round(subtotalValue * (activeDiscountPercentage / 100));
+            let computedShippingFee = globalSelectedProvince === "Punjab" ? 200 : 250;
+            const finalBillAmount = (subtotalValue - discountDeductionValue) + computedShippingFee;
+
+            const messagePayloadString = `Hello Nafay Collection, I would like to place an order directly via WhatsApp:\n\n` +
+                `*--- Product Details ---*\n` +
+                `Product Code: ${itemsInActiveBasket.code}\n` +
+                `Item Name: ${itemsInActiveBasket.title}\n` +
+                `Size Selected: ${itemsInActiveBasket.size}\n` +
+                `Quantity: ${itemsInActiveBasket.quantity}\n` +
+                `Total Bill (Inc. Shipping): Rs. ${finalBillAmount}\n\n` +
+                `*--- Shipping Information ---*\n` +
+                `Name: ${receiverName}\n` +
+                `Phone: ${phoneNumber}\n` +
+                `Address: ${fullAddress}\n` +
+                `Landmark: ${landmark}`;
+
+            const encodedWhatsAppURL = `https://wa.me/923216331573?text=${encodeURIComponent(messagePayloadString)}`;
+            window.open(encodedWhatsAppURL, '_blank');
+        }
+
+        function renderCustomerReviewsSection() {
+            const container = document.getElementById("reviews-output-container");
+            container.innerHTML = "";
+            clientReviewsMasterList.forEach(rev => {
+                let starsString = "";
+                for(let i=0; i<rev.stars; i++) { starsString += "&#9733;"; }
+                container.innerHTML += `
+                    <div class="review-card">
+                        <div class="review-stars">${starsString}</div>
+                        <p style="font-size:14px; font-style:italic; color:#334155; line-height:1.4;">"${rev.text}"</p>
+                    </div>
+                `;
+            });
+        }
+
+        function submitUserReview() {
+            if (!hasUserCompletedCheckoutOrder) {
+                alert("Access Restricted: Only verified customers who have successfully checked out an order can post store feedback.");
+                return;
+            }
+            const txt = document.getElementById("new-review-text").value;
+            if (!txt.trim()) { return alert("Input Error: Feedback statement area cannot be left empty!"); }
+            
+            clientReviewsMasterList.push({ text: txt, stars: 5 });
+            document.getElementById("new-review-text").value = "";
+            renderCustomerReviewsSection();
+            alert("Feedback Submitted: Thank you! Your verified customer review was successfully published.");
+        }
+
+        let globalAlertModalDismissCallback = null;
+        function showAlertModal(title, bodyHTML, callback = null) {
+            document.getElementById("alert-title-text").innerHTML = title;
+            document.getElementById("alert-body-text").innerHTML = bodyHTML;
+            globalAlertModalDismissCallback = callback;
+            document.getElementById("alert-overlay").style.display = "flex";
+        }
+
+        function dismissAlertModal() {
+            document.getElementById("alert-overlay").style.display = "none";
+            if (globalAlertModalDismissCallback) { globalAlertModalDismissCallback(); }
+        }
+    </script>
+</body>
+</html>
